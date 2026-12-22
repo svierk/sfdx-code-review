@@ -29,13 +29,13 @@ jobs:
           persist-credentials: false # the GITHUB_TOKEN is not needed after the checkout - don't leave it in .git/config
 
       - name: Select Node Version
-        uses: svierk/get-node-version@v1.5.1
+        uses: svierk/get-node-version@v1.6.0
 
       - name: Install Dependencies
         run: npm ci --ignore-scripts
 
       - name: Install SF CLI
-        uses: svierk/sfdx-cli-setup@v1.1.3
+        uses: svierk/sfdx-cli-setup@v1.2.0
 
       - name: Code Review
         uses: svierk/sfdx-code-review@v1.1.1
@@ -47,7 +47,7 @@ jobs:
           severity-threshold: 3
 
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v8.2.1
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # SONAR_HOST_URL is additionally required for a self-hosted SonarQube Server
 ```
@@ -192,7 +192,7 @@ The scan step itself only needs `SONAR_TOKEN` as an environment variable (plus `
 Every `uses:` reference in the snippets above is **pinned to an exact release version**, e.g. `svierk/sfdx-code-review@v1.1.1`. Do the same in your own pipelines:
 
 - **Never reference a mutable ref** such as `@main`, `@master` or `@v1`. It runs whatever code sits on that branch/tag at run time — with access to your repository and org credentials — so a compromised or rewritten ref would run unnoticed.
-- **Good — pin to an exact release tag** (`@v1.0.0`). Readable, concrete, and bumped through reviewed pull requests.
+- **Good — pin to an exact release tag** (`@v1.1.1`). Readable, concrete, and bumped through reviewed pull requests.
 - **Strictest — pin to a full-length commit SHA** (`@a1b2c3d…`) with the version as a trailing comment. A SHA can never be re-pointed by the publisher; the cost is readability.
 - **Enable [Dependabot](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/keeping-your-actions-up-to-date-with-dependabot) for `github-actions`** in the repository that consumes this action, so those pins are bumped for you instead of silently ageing. Note that Dependabot only scans `.github/workflows` — copy-paste snippets in documentation have to be updated by hand.
 
@@ -203,7 +203,7 @@ If you pass credentials to *other* steps of the same workflow, reference them as
 ## References
 
 - [Salesforce Code Analyzer](https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/overview) | Documentation
-- [code-analyzer run](https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/references/code-analyzer-command-reference) | Command Reference
+- [code-analyzer run](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_code-analyzer_commands_unified.htm) | Command Reference
 - [Prettier](https://prettier.io/docs/en/cli.html) | CLI
 - [ESLint](https://eslint.org/docs/latest/use/command-line-interface) | CLI
 - [SLDS Linter](https://www.npmjs.com/package/@salesforce-ux/slds-linter) | Rules of the SLDS 2 checks
